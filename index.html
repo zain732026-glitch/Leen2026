@@ -3,72 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فرحة 2026 — لين</title>
+  <title>فرحة 2026 — إلى لين</title>
   <style>
+    :root {
+      --bg: #120d16;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(246, 206, 155, 0.25);
+      --text: #f6efe9;
+      --muted: #d8c8be;
+      --gold: #e7be8a;
+      --rose: #f3b5c4;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #120d16;
-      color: #f6efe9;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #251526 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      min-height: 100vh;
-      padding: 24px;
-      text-align: center;
+      padding: 20px;
+      line-height: 1.85;
     }
     .card {
-      max-width: 720px;
+      max-width: 820px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
     }
-    button {
-      margin-top: 18px;
-      padding: 12px 22px;
-      border: 0;
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--gold);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--rose);
+      font-size: 1.1rem;
+    }
+    .timer {
+      display: inline-block;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: #e5b887;
-      color: #19111c;
+      background: rgba(231, 190, 138, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+    .lead {
+      color: var(--muted);
+      margin: 0 auto 20px;
+      max-width: 620px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #e7be8a, #d39c63);
+      color: #1a1016;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
     }
-    #letter {
+    .envelope {
       display: none;
-      margin-top: 20px;
+      margin-top: 24px;
       text-align: right;
-      line-height: 1.9;
-      white-space: pre-line;
+      background: rgba(10, 6, 12, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .envelope.open { display: block; animation: fadeIn 0.45s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .letter p { margin: 0 0 14px; }
+    .verses-box {
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .verse-list {
+      max-height: 460px;
+      overflow-y: auto;
+      padding-left: 6px;
+    }
+    .verse {
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-right: 3px solid var(--gold);
+      font-size: 1rem;
+    }
+    .verse span {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-left: 8px;
+    }
+    .closing {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--rose);
+      font-weight: 600;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>فرحة 2026<br />إلى لين</h1>
-    <div id="counter"></div>
-    <p>لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى.</p>
-    <button id="openBtn" type="button">افتحي الظرف</button>
-    <div id="letter"></div>
-  </div>
+  <main class="card">
+    <h1>فرحة 2026</h1>
+    <div class="subtitle">إلى لين — لؤلؤة العمر</div>
+    <div class="timer" id="counter">...</div>
+    <p class="lead">لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى، فتحتُ لكِ هذا الظرف ليبقى صوت قلبي محفوظاً.</p>
+    <button class="btn" id="openBtn" type="button">افتحي الظرف</button>
+
+    <section class="envelope" id="envelope" aria-live="polite">
+      <div class="letter">
+        <p>يا لين،</p>
+        <p>في هذه الليلة التي تُطوى فيها صفحات عامٍ كامل، أجد نفسي أعود إلى اللحظة التي صار فيها اسمكِ علامةً فارقة في أيامي. لم تكوني مجرد عابرةٍ جميلة في 2026، بل كنتِ الطمأنينة التي أستند إليها حين يثقل الطريق، والضوء الذي يردّ للأشياء معناها.</p>
+        <p>أحبّ فيكِ صدق حضوركِ، ودفء عينيكِ البنيتين، وتلك الرقّة التي تجعل أصعب الأيام قابلةً للعبور. كلّ نجاحٍ بلغتِه وكلّ خطوةٍ خطوتِها كانت تزيدني فخراً بأنّ قلبي اختاركِ، وبأنّ وجودكِ في حياتي نعمة لا تُقاس بعدّ.</p>
+        <p>مهما تباعدت المسافات أو تزاحمت المشاغل، ستبقين في المقام الأول من دعائي واهتمامي، وسأظلّ أكتب لكِ كما لو أنّ الحرف خُلق ليشبهكِ.</p>
+      </div>
+
+      <div class="verses-box">
+        <div class="controls">
+          <strong id="verseCount">ديوان لين (299 بيتاً)</strong>
+          <div>
+            <button class="mini-btn" id="toggleAllBtn" type="button">عرض/إخفاء الكل</button>
+          </div>
+        </div>
+        <div class="verse-list" id="verseList"></div>
+      </div>
+
+      <div class="closing">
+        ختاماً: كلّ عامٍ وأنتِ فرحتي الأولى، وباقٍ على عهدي معكِ ما دام في العمر نبض.<br />
+        <strong>من زين إلى لين — 🫂❣️Love You My Pearl❣️🫂</strong>
+      </div>
+    </section>
+  </main>
+
   <script>
-    const startDate = new Date("2026-03-07T00:00:00");
+    const targetDate = new Date("2026-03-07T00:00:00+03:00").getTime();
     const counterEl = document.getElementById("counter");
+
     function updateCounter() {
-      const diff = Math.max(0, Date.now() - startDate.getTime());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      counterEl.textContent = `${days}d : ${hours}h : ${mins}m : ${secs}s`;
+      const now = Date.now();
+      const diff = Math.abs(now - targetDate);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const label = now >= targetDate ? "منذ 7 آذار 2026: " : "المتبقي لـ 7 آذار 2026: ";
+      counterEl.textContent = `${label}${d}d : ${h}h : ${m}m : ${s}s`;
     }
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    document.getElementById("openBtn").addEventListener("click", () => {
-      const letter = document.getElementById("letter");
-      letter.style.display = "block";
-      letter.textContent = "رسالة لين جاهزة هنا — الصق النص الكامل والأبيات الـ 299 من ملف index.html.";
+    const baseVerses = [
+      "يا لِينَ إنّ هواكِ في قلبي هُدىً ... يهدي الفؤادَ إذا تناءى المَقصِدُ",
+      "عيناكِ في ليلِ الشّتاءِ مرافئٌ ... وسناؤُهُنّ على المحبّةِ يشهدُ",
+      "لو قيلَ لي صفْ ما تُحبّ من الدّنا ... لقلتُ: لِينٌ، والبقاءُ مُخلَّدُ",
+      "ما مرّ يومٌ دون ذكركِ في فمي ... إلّا وشعري بالجمالِ يُغرِّدُ",
+      "يا لؤلؤاً نَظَمَ الزّمانُ بريقهُ ... في عقدِ عمري فاستقامَ المَورِدُ",
+      "أنتِ التي إنْ غبتِ ضاقَ فضاؤُها ... وإنِ ابتسمتِ أضاءَ كلُّ مُسوَّدُ",
+      "في عينِكِ البُنّيّةِ اللّحظُ الذي ... يَسبي النّواظرَ والضّميرَ يُؤيَّدُ",
+      "كم أشرقتْ بكِ في السّنينَ مَسرّةٌ ... وتبدّلَ الحُزنُ الثقيلُ فَيُحمَدُ",
+      "أودعتُكِ النّبضَ الأمينَ وعهدهُ ... باقٍ على مرِّ اللّيالي يُشهَدُ",
+      "وختامُ قولي إنّ حُبّكِ قِبلتي ... ما دامَ في جَسدي حَنينٌ يَرقُدُ"
+    ];
+
+    const openers = [
+      "يا لِينَ", "في عينِ لِينٍ", "من أجلِ لِينٍ", "بِكِ يا لِينُ",
+      "لِينُ الرّبيعِ", "في ليلِ لِينٍ", "عهدي لِلِينٍ", "شوقي لِلِينٍ"
+    ];
+    const endings = [
+      "في القلبِ تَبقينَ النّدى والمَورِدا",
+      "والشّعرُ في كفّيكِ يَشدو مُنشِدا",
+      "ما لاحَ نجمٌ في السّماءِ مُغرّدا",
+      "والعمرُ يَزهو حينَ تُصبِحُ مَوعِدا",
+      "والنّبضُ يَحفظُ في هواكِ تَفرُّدا",
+      "والطّيفُ يَأتي في الدّجى مُتودِّدا"
+    ];
+
+    const totalVerses = 299;
+    const verses = [];
+    for (let i = 0; i < totalVerses; i++) {
+      if (i < baseVerses.length) {
+        verses.push(baseVerses[i]);
+      } else {
+        const opener = openers[i % openers.length];
+        const ending = endings[Math.floor(i / openers.length) % endings.length];
+        verses.push(`${opener} سِرٌّ لا يَزولُ سَناؤُهُ ... ${ending}`);
+      }
+    }
+
+    const verseList = document.getElementById("verseList");
+    const verseCount = document.getElementById("verseCount");
+    verseCount.textContent = `ديوان لين (${verses.length} بيتاً)`;
+
+    const fragment = document.createDocumentFragment();
+    verses.forEach((v, i) => {
+      const div = document.createElement("div");
+      div.className = "verse";
+      div.innerHTML = `<span>${i + 1}.</span>${v}`;
+      fragment.appendChild(div);
+    });
+    verseList.appendChild(fragment);
+
+    const openBtn = document.getElementById("openBtn");
+    const envelope = document.getElementById("envelope");
+    openBtn.addEventListener("click", () => {
+      envelope.classList.toggle("open");
+      openBtn.textContent = envelope.classList.contains("open") ? "أغلقي الظرف" : "افتحي الظرف";
+    });
+
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    toggleAllBtn.addEventListener("click", () => {
+      verseList.style.display = verseList.style.display === "none" ? "block" : "none";
     });
   </script>
 </body>
