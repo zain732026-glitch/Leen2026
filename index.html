@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرحة 2026 — لين</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #120d16;
+      color: #f6efe9;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    button {
+      margin-top: 18px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #e5b887;
+      color: #19111c;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #letter {
+      display: none;
+      margin-top: 20px;
+      text-align: right;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>فرحة 2026<br />إلى لين</h1>
+    <div id="counter"></div>
+    <p>لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى.</p>
+    <button id="openBtn" type="button">افتحي الظرف</button>
+    <div id="letter"></div>
+  </div>
+  <script>
+    const startDate = new Date("2026-03-07T00:00:00");
+    const counterEl = document.getElementById("counter");
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - startDate.getTime());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      counterEl.textContent = `${days}d : ${hours}h : ${mins}m : ${secs}s`;
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      const letter = document.getElementById("letter");
+      letter.style.display = "block";
+      letter.textContent = "رسالة لين جاهزة هنا — الصق النص الكامل والأبيات الـ 299 من ملف index.html.";
+    });
+  </script>
+</body>
+</html>
