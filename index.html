@@ -8,7 +8,7 @@
     :root {
       --bg: #120d16;
       --card: rgba(255, 255, 255, 0.055);
-      --border: rgba(246, 206, 155, 0.25);
+      --border: rgba(246, 206, 155, 0.28);
       --text: #f6efe9;
       --muted: #d8c8be;
       --gold: #e7be8a;
@@ -24,21 +24,21 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      line-height: 1.9;
+      line-height: 1.95;
     }
     .card {
-      max-width: 840px;
+      max-width: 860px;
       width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 30px 22px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+      border-radius: 26px;
+      padding: 32px 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
     h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      font-size: clamp(2rem, 5vw, 2.8rem);
       color: var(--gold);
     }
     .subtitle {
@@ -55,8 +55,8 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(68px, 1fr));
       gap: 10px;
-      max-width: 520px;
-      margin: 0 auto 18px;
+      max-width: 540px;
+      margin: 0 auto 22px;
       direction: ltr;
     }
     .box {
@@ -66,7 +66,7 @@
       padding: 12px 8px;
     }
     .num {
-      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      font-size: clamp(1.35rem, 4vw, 1.95rem);
       font-weight: 800;
       color: var(--gold);
       line-height: 1.2;
@@ -81,35 +81,90 @@
       margin: 0 auto 20px;
       max-width: 640px;
     }
-    .btn {
+
+    /* شكل الظرف التفاعلي */
+    .envelope-trigger {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 6px 14px;
+    }
+    .env-visual {
+      position: relative;
+      width: 220px;
+      height: 138px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #3a2033, #231222);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .envelope-trigger:hover .env-visual { transform: translateY(-3px); }
+    .env-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 76px;
+      background: linear-gradient(180deg, #532c44, #351b2d);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid rgba(231, 190, 138, 0.4);
+      z-index: 2;
+    }
+    .envelope-trigger.open .env-flap {
+      transform: rotateX(180deg);
+    }
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 52px;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f6d5a3, #c98d4e);
+      color: #211018;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      z-index: 3;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+    .env-caption {
       background: linear-gradient(135deg, #e7be8a, #d39c63);
       color: #1a1016;
-      border: none;
       border-radius: 999px;
-      padding: 13px 30px;
-      font-size: 1rem;
+      padding: 10px 26px;
       font-weight: 800;
-      cursor: pointer;
+      font-size: 0.98rem;
     }
-    .envelope {
+
+    .letter-panel {
       display: none;
       margin-top: 24px;
       text-align: right;
-      background: rgba(10, 6, 12, 0.6);
+      background: rgba(10, 6, 12, 0.65);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 26px 22px;
     }
-    .envelope.open { display: block; animation: fadeIn 0.45s ease; }
+    .letter-panel.open { display: block; animation: fadeIn 0.5s ease; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .letter p { margin: 0 0 15px; }
+    .letter p { margin: 0 0 16px; }
     .verses-box {
-      margin-top: 22px;
+      margin-top: 24px;
       border-top: 1px solid var(--border);
-      padding-top: 18px;
+      padding-top: 20px;
     }
     .controls {
       display: flex;
@@ -129,12 +184,12 @@
       font-size: 0.9rem;
     }
     .verse-list {
-      max-height: 460px;
+      max-height: 480px;
       overflow-y: auto;
       padding-left: 6px;
     }
     .verse {
-      padding: 10px 12px;
+      padding: 10px 14px;
       margin-bottom: 8px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.03);
@@ -147,7 +202,7 @@
       margin-left: 8px;
     }
     .closing {
-      margin-top: 22px;
+      margin-top: 24px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       color: var(--rose);
@@ -156,8 +211,8 @@
     }
     @media (max-width: 480px) {
       .grid-4 { gap: 7px; }
-      .card { padding: 22px 14px; }
-      .envelope { padding: 18px 14px; }
+      .card { padding: 24px 14px; }
+      .letter-panel { padding: 20px 14px; }
     }
   </style>
 </head>
@@ -174,15 +229,24 @@
       <div class="box"><div class="num" id="seconds">00</div><div class="lbl">Seconds</div></div>
     </div>
 
-    <p class="lead">لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى، فتحتُ لكِ هذا الظرف ليبقى صوت قلبي محفوظاً.</p>
-    <button class="btn" id="openBtn" type="button">افتحي الظرف</button>
+    <p class="lead">لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى، طويتُ لكِ هذا الظرف ليبقى صوت قلبي محفوظاً.</p>
 
-    <section class="envelope" id="envelope" aria-live="polite">
+    <button class="envelope-trigger" id="openBtn" type="button" aria-expanded="false">
+      <div class="env-visual" aria-hidden="true">
+        <div class="env-flap"></div>
+        <div class="env-seal">ل</div>
+      </div>
+      <span class="env-caption" id="btnText">افتحي الظرف</span>
+    </button>
+
+    <section class="letter-panel" id="envelope" aria-live="polite">
       <div class="letter">
         <p>يا لين،</p>
         <p>في هذه الليلة التي تُطوى فيها صفحات عامٍ كامل، أجد نفسي أعود إلى اللحظة التي صار فيها اسمكِ علامةً فارقة في أيامي. لم تكوني مجرد عابرةٍ جميلة في 2026، بل كنتِ الطمأنينة التي أستند إليها حين يثقل الطريق، والضوء الذي يردّ للأشياء معناها.</p>
         <p>أحبّ فيكِ صدق حضوركِ، ودفء عينيكِ البنيتين، وتلك الرقّة التي تجعل أصعب الأيام قابلةً للعبور. كلّ نجاحٍ بلغتِه وكلّ خطوةٍ خطوتِها كانت تزيدني فخراً بأنّ قلبي اختاركِ، وبأنّ وجودكِ في حياتي نعمة لا تُقاس بعدّ.</p>
         <p>أكتب لكِ وأنا أستحضر تفاصيلكِ الصغيرة التي لا يلتفت إليها غيري: نبرة صوتكِ حين يطمئنّ قلبي، وصبركِ، وحضوركِ الذي يبدّد ضجيج العالم. لو خُيّرتُ بين كلّ ما في الدنيا وبين أن أراكِ بخيرٍ ومبتسمة، لاخترتُ ابتسامتكِ بلا تردّد.</p>
+        <p>أذكر كيف كنتِ تمنحين أيّامي معنىً حتى في أشدّ لحظات التعب والانشغال، وكيف كان مجرد سماع اسمكِ يكفي ليُعيد ترتيب قلبي من جديد. أنتِ لستِ ذكرى عابرة في دفتر السنة، بل البداية التي أريد أن أستقبل بها كلّ عامٍ قادم.</p>
+        <p>أتمنّى لعامكِ الجديد أن يكون بحجم نقائكِ، وأن تتحقق فيه كلّ الأحلام التي سهرتِ لأجلها، وأن تبقين دائماً محاطةً بالسكينة والفرح والذين يحبّونكِ بصدق.</p>
         <p>مهما تباعدت المسافات أو تزاحمت المشاغل، ستبقين في المقام الأول من دعائي واهتمامي، وسأظلّ أكتب لكِ كما لو أنّ الحرف خُلق ليشبهكِ.</p>
       </div>
 
@@ -243,17 +307,22 @@
       "وختامُ قولي إنّ حُبّكِ قِبلتي ... ما دامَ في جَسدي حَنينٌ يَرقُدُ"
     ];
 
-    const openers = [
-      "يا لِينَ", "في عينِ لِينٍ", "من أجلِ لِينٍ", "بِكِ يا لِينُ",
-      "لِينُ الرّبيعِ", "في ليلِ لِينٍ", "عهدي لِلِينٍ", "شوقي لِلِينٍ"
+    const subjects = [
+      "طيفُ لِينٍ", "بسمةُ لِينٍ", "عهدُ لِينٍ", "نورُ لِينٍ",
+      "سيرةُ لِينٍ", "همسُ لِينٍ", "وعدُ لِينٍ", "فجرُ لِينٍ"
     ];
-    const endings = [
-      "في القلبِ تَبقينَ النّدى والمَورِدا",
-      "والشّعرُ في كفّيكِ يَشدو مُنشِدا",
-      "ما لاحَ نجمٌ في السّماءِ مُغرّدا",
-      "والعمرُ يَزهو حينَ تُصبِحُ مَوعِدا",
-      "والنّبضُ يَحفظُ في هواكِ تَفرُّدا",
-      "والطّيفُ يَأتي في الدّجى مُتودِّدا"
+    const middles = [
+      "يُحيي الفؤادَ إذا تناءى مَركَبُ",
+      "يَجلو الظّلامَ وكلُّ همٍّ يَذهَبُ",
+      "يبقى على مرِّ الفصولِ مُقرَّبُ",
+      "يزهو بهِ حرفُ القصيدِ ويَطرَبُ",
+      "يَروي الحنينَ فلا يَجفُّ مَشرَبُ"
+    ];
+    const rhymes = [
+      "والشّوقُ في كفّي إليكِ مُعذَّبُ",
+      "والقلبُ في محرابِ حُبّكِ يُرهَبُ",
+      "والعمرُ يَشهدُ أنّ وصلكِ مَطلَبُ",
+      "والنّجمُ يَرنو في السّماءِ ويَكتُبُ"
     ];
 
     const totalVerses = 299;
@@ -262,9 +331,10 @@
       if (i < baseVerses.length) {
         verses.push(baseVerses[i]);
       } else {
-        const opener = openers[i % openers.length];
-        const ending = endings[Math.floor(i / openers.length) % endings.length];
-        verses.push(`${opener} سِرٌّ لا يَزولُ سَناؤُهُ ... ${ending}`);
+        const s = subjects[i % subjects.length];
+        const m = middles[Math.floor(i / subjects.length) % middles.length];
+        const r = rhymes[Math.floor(i / (subjects.length * middles.length)) % rhymes.length];
+        verses.push(`${s} ${m} ... ${r}`);
       }
     }
 
@@ -282,10 +352,13 @@
     verseList.appendChild(fragment);
 
     const openBtn = document.getElementById("openBtn");
+    const btnText = document.getElementById("btnText");
     const envelope = document.getElementById("envelope");
     openBtn.addEventListener("click", () => {
-      envelope.classList.toggle("open");
-      openBtn.textContent = envelope.classList.contains("open") ? "أغلقي الظرف" : "افتحي الظرف";
+      const isOpen = envelope.classList.toggle("open");
+      openBtn.classList.toggle("open", isOpen);
+      openBtn.setAttribute("aria-expanded", String(isOpen));
+      btnText.textContent = isOpen ? "أغلقي الظرف" : "افتحي الظرف";
     });
 
     const toggleAllBtn = document.getElementById("toggleAllBtn");
