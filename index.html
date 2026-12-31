@@ -264,25 +264,31 @@
         </div>
         <div class="verse-list" id="verseList"></div>
       </div>
+
       <section class="gallery" aria-label="صور الذكريات" style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;">
         <h3 style="color: var(--gold); margin: 0 0 14px; text-align: center;">ذكريات لولو</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;">
-          <img src="./IMG-20261116-WA0035.jpg" alt="ذكرى 1" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
-          <img src="./IMG-20261119-WA0022.jpg" alt="ذكرى 2" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
-          <img src="./IMG-20261119-WA0035.jpg" alt="ذكرى 3" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
-          <img src="./IMG-20261119-WA0047.jpg" alt="ذكرى 4" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
-          <img src="./IMG-20261120-WA0014.jpg" alt="ذكرى 5" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
-          <img src="./IMG-20261203-WA0000.jpg" alt="ذكرى 6" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
-          <img src="./IMG-20261205-WA0009.jpg" alt="ذكرى 7" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border);" />
+        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;">
+          <img src="./IMG-20261116-WA0035.jpg" alt="ذكرى 1" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+          <img src="./IMG-20261119-WA0022.jpg" alt="ذكرى 2" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+          <img src="./IMG-20261119-WA0035.jpg" alt="ذكرى 3" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+          <img src="./IMG-20261119-WA0047.jpg" alt="ذكرى 4" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+          <img src="./IMG-20261120-WA0014.jpg" alt="ذكرى 5" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+          <img src="./IMG-20261203-WA0000.jpg" alt="ذكرى 6" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+          <img src="./IMG-20261205-WA0009.jpg" alt="ذكرى 7" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
         </div>
       </section>
-      
+
       <div class="closing">
         ختاماً: كلّ عامٍ وأنتِ فرحتي الأولى، وباقٍ على عهدي معكِ ما دام في العمر نبض.<br />
         <strong>من زين إلى لولو — 🫂❣️Love You My Pearl❣️🫂</strong>
       </div>
     </section>
   </main>
+
+  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; place-items:center; padding:18px;">
+    <button id="closeLightbox" type="button" aria-label="إغلاق" style="position:fixed; top:18px; left:18px; background:#e7be8a; color:#1a1016; border:none; border-radius:999px; padding:8px 16px; font-weight:800; cursor:pointer;">✕ إغلاق</button>
+    <img id="lightboxImg" src="" alt="صورة مكبرة" style="max-width:96vw; max-height:88vh; border-radius:16px; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.7);" />
+  </div>
 
   <script>
     const targetDate = new Date("2026-03-07T00:00:00+03:00").getTime();
@@ -382,6 +388,19 @@
     toggleAllBtn.addEventListener("click", () => {
       verseList.style.display = verseList.style.display === "none" ? "block" : "none";
     });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const closeLightbox = document.getElementById("closeLightbox");
+    document.querySelectorAll("img.zoomable").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = "grid";
+      });
+    });
+    function hideLightbox() { lightbox.style.display = "none"; lightboxImg.src = ""; }
+    closeLightbox.addEventListener("click", hideLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hideLightbox(); });
   </script>
 </body>
 </html>
