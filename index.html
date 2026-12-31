@@ -3,227 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فرحة 2026 — إلى لولو</title>
+  <title>فرحة 2026 — إلى لؤلؤتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #120d16;
-      --card: rgba(255, 255, 255, 0.055);
-      --border: rgba(246, 206, 155, 0.28);
-      --text: #f6efe9;
-      --muted: #d8c8be;
-      --gold: #e7be8a;
-      --rose: #f3b5c4;
+      --velvet-dark: #160710;
+      --velvet-mid: #2f0d1f;
+      --velvet-panel: rgba(22, 8, 16, 0.9);
+      --ivory: #fbf4ea;
+      --ivory-muted: #e6d6c3;
+      --gold: #e8c285;
+      --gold-bright: #f8e2b7;
+      --rose-dust: #e3b4bf;
+      --seal-1: #9f2d4b;
+      --seal-2: #2f6f6d;
+      --seal-3: #8c5a2b;
+      --border: rgba(232, 194, 133, 0.36);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #2a162b 0%, var(--bg) 68%);
-      color: var(--text);
+      font-family: "Amiri", Georgia, serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(159, 45, 75, 0.36), transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(232, 194, 133, 0.16), transparent 42%),
+        linear-gradient(165deg, var(--velvet-mid) 0%, var(--velvet-dark) 75%);
+      color: var(--ivory);
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      line-height: 1.95;
+      padding: 22px 14px;
+      line-height: 2.05;
+      overflow-x: hidden;
     }
+
+    /* طبقة الثلج الذهبي الخلفية */
+    #snowFX {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .card {
-      max-width: 860px;
+      max-width: 920px;
       width: 100%;
-      background: var(--card);
+      background: rgba(255, 248, 238, 0.055);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 32px 22px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      border-radius: 32px;
+      padding: 36px 24px;
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(232, 194, 133, 0.12);
       text-align: center;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(4px);
     }
+    .calligraphy { font-family: "Aref Ruqaa", "Amiri", serif; }
     h1 {
-      margin: 0 0 6px;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      color: var(--gold);
+      margin: 0 0 4px;
+      font-size: clamp(2.2rem, 5.5vw, 3.3rem);
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-shadow: 0 0 24px rgba(232, 194, 133, 0.25);
     }
-    .subtitle {
-      margin: 0 0 18px;
-      color: var(--rose);
-      font-size: 1.15rem;
-    }
-    .counter-label {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
+    .subtitle { margin: 0 0 20px; color: var(--rose-dust); font-size: 1.28rem; }
+    .counter-label { color: var(--ivory-muted); font-size: 1rem; margin-bottom: 10px; }
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(68px, 1fr));
       gap: 10px;
-      max-width: 540px;
-      margin: 0 auto 22px;
+      max-width: 560px;
+      margin: 0 auto 24px;
       direction: ltr;
     }
     .box {
-      background: rgba(231, 190, 138, 0.09);
+      background: rgba(232, 194, 133, 0.1);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 12px 8px;
     }
-    .num {
-      font-size: clamp(1.35rem, 4vw, 1.95rem);
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1.2;
-    }
-    .lbl {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .lead {
-      color: var(--muted);
-      margin: 0 auto 20px;
-      max-width: 640px;
-    }
+    .num { font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
+    .lbl { font-size: 0.85rem; color: var(--ivory-muted); margin-top: 2px; }
+    .lead { color: var(--ivory-muted); margin: 0 auto 24px; max-width: 660px; font-size: 1.16rem; }
 
+    /* الظرف المزخرف */
+    .envelope-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px auto;
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.6s ease, margin 0.6s ease;
+      max-height: 280px;
+    }
+    .envelope-wrap.dismissed {
+      opacity: 0;
+      transform: scale(0.86) translateY(-16px);
+      max-height: 0;
+      margin: 0 auto;
+      pointer-events: none;
+      overflow: hidden;
+    }
     .envelope-trigger {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
       background: transparent;
       border: none;
-      color: var(--text);
-      padding: 6px 14px;
+      color: var(--ivory);
+      padding: 8px 16px;
     }
     .env-visual {
       position: relative;
-      width: 224px;
-      height: 140px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #3a2033, #231222);
+      width: 262px;
+      height: 162px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #521a30, #230a15);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(232, 194, 133, 0.18);
       overflow: hidden;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
-    .envelope-trigger:hover .env-visual { transform: translateY(-3px); }
+    .env-visual::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(248, 226, 183, 0.32);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .env-visual.env-2 { background: linear-gradient(145deg, #1b3d3c, #0d1f1f); border-color: #9ad1cc; }
+    .env-visual.env-3 { background: linear-gradient(145deg, #523418, #221409); border-color: #f3cf93; }
+    .envelope-trigger:hover .env-visual {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), 0 0 24px rgba(232, 194, 133, 0.22);
+    }
     .env-flap {
       position: absolute;
       inset: 0 0 auto 0;
-      height: 78px;
-      background: linear-gradient(180deg, #532c44, #351b2d);
+      height: 90px;
+      background: linear-gradient(180deg, #742746, #3d1123);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      border-bottom: 1px solid rgba(231, 190, 138, 0.4);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid rgba(232, 194, 133, 0.45);
       z-index: 2;
     }
-    .envelope-trigger.open .env-flap {
-      transform: rotateX(180deg);
-    }
+    .env-2 .env-flap { background: linear-gradient(180deg, #285d5b, #122d2c); }
+    .env-3 .env-flap { background: linear-gradient(180deg, #744a24, #3b2410); }
+    .envelope-trigger.bursting .env-flap { transform: rotateX(180deg); }
+
     .env-seal {
       position: absolute;
       left: 50%;
-      top: 56px;
+      top: 66px;
       transform: translate(-50%, -50%);
-      min-width: 68px;
-      height: 44px;
-      padding: 0 14px;
+      min-width: 124px;
+      height: 58px;
+      padding: 0 20px;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #f6d5a3, #c98d4e);
-      color: #211018;
+      background: radial-gradient(circle at 30% 30%, #fae3ba, var(--seal-1));
+      color: var(--ivory);
+      border: 1.5px solid var(--gold-bright);
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1.42rem;
       z-index: 3;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
+    .env-2 .env-seal { background: radial-gradient(circle at 30% 30%, #c0ebe7, var(--seal-2)); color: #f9fffd; border-color: #dcf6f3; }
+    .env-3 .env-seal { background: radial-gradient(circle at 30% 30%, #fbe3b5, var(--seal-3)); color: #fff9ef; border-color: #ffebc2; }
+
     .env-caption {
-      background: linear-gradient(135deg, #e7be8a, #d39c63);
-      color: #1a1016;
+      background: linear-gradient(135deg, var(--gold-bright), #cfa05e);
+      color: #210d17;
       border-radius: 999px;
-      padding: 10px 26px;
-      font-weight: 800;
-      font-size: 0.98rem;
+      padding: 9px 28px;
+      font-weight: 700;
+      font-size: 1.06rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .letter-panel {
+    /* لوحة المحتوى */
+    .nested-panel {
       display: none;
-      margin-top: 24px;
+      margin-top: 20px;
       text-align: right;
-      background: rgba(10, 6, 12, 0.65);
+      background: var(--velvet-panel);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 26px;
       padding: 26px 22px;
+      box-shadow: inset 0 0 30px rgba(232, 194, 133, 0.05);
     }
-    .letter-panel.open { display: block; animation: fadeIn 0.5s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+    .nested-panel.open { display: block; animation: revealPanel 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes revealPanel {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .letter-text {
-      white-space: pre-line;
-      margin: 0 0 22px;
-      font-size: 1.04rem;
-    }
-    .verses-box {
-      margin-top: 24px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-    }
-    .controls {
+    .panel-header {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(232, 194, 133, 0.2);
     }
+    .panel-title { color: var(--gold-bright); font-size: 1.35rem; margin: 0; }
     .mini-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
+      background: rgba(232, 194, 133, 0.14);
+      color: var(--ivory);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 14px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .verse-list {
-      max-height: 480px;
-      overflow-y: auto;
-      padding-left: 6px;
-    }
-    .verse {
-      padding: 10px 14px;
-      margin-bottom: 8px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: "Amiri", serif;
+      font-size: 0.98rem;
+      transition: background 0.25s ease;
+    }
+    .mini-btn:hover { background: rgba(232, 194, 133, 0.25); }
+
+    .letter-text { margin: 0 0 24px; font-size: 1.18rem; color: var(--ivory); }
+    .letter-text p { margin: 0 0 16px; }
+
+    .section-divider { margin: 26px 0 16px; border-top: 1px solid var(--border); padding-top: 18px; text-align: center; }
+    .verse-list { max-height: 520px; overflow-y: auto; padding-left: 6px; }
+    .verse {
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: rgba(255, 248, 238, 0.04);
       border-right: 3px solid var(--gold);
-      font-size: 1rem;
+      font-size: 1.12rem;
     }
-    .verse span {
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-left: 8px;
+    .verse-num { color: var(--gold-bright); font-weight: 700; margin-left: 8px; direction: ltr; display: inline-block; }
+    .verse-hemistich { display: block; }
+
+    .invitations-grid { display: grid; gap: 14px; margin-top: 12px; }
+    .invitation-card {
+      background: rgba(232, 194, 133, 0.07);
+      border: 1px solid rgba(243, 207, 147, 0.35);
+      border-radius: 18px;
+      padding: 16px 18px;
     }
+    .invitation-card h4 { margin: 0 0 6px; color: var(--gold-bright); font-size: 1.15rem; }
+    .invitation-card p { margin: 0; font-size: 1.1rem; color: var(--ivory); }
+
+    /* الصور بدون أي قص */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
     .closing {
-      margin-top: 24px;
-      padding-top: 18px;
+      margin-top: 28px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
-      color: var(--rose);
-      font-weight: 600;
+      color: var(--rose-dust);
+      font-size: 1.18rem;
       text-align: center;
     }
+
+    /* طبقة القلوب المتفجرة والمتجمعة على شكل الكلمة */
+    #heartFX {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+      display: none;
+    }
+
     @media (max-width: 480px) {
       .grid-4 { gap: 7px; }
       .card { padding: 24px 14px; }
-      .letter-panel { padding: 20px 14px; }
+      .nested-panel { padding: 20px 14px; }
     }
   </style>
 </head>
 <body>
+  <canvas id="snowFX" aria-hidden="true"></canvas>
+  <canvas id="heartFX" aria-hidden="true"></canvas>
+
   <main class="card">
-    <h1>فرحة 2026</h1>
-    <div class="subtitle">إلى لولو — لؤلؤة العمر</div>
+    <h1 class="calligraphy">فرحة 2026</h1>
+    <div class="subtitle">إلى لؤلؤتي — لين</div>
 
     <div class="counter-label" id="counterLabel">منذ 7 آذار 2026</div>
     <div class="grid-4" aria-label="العدّاد الزمني">
@@ -233,60 +317,116 @@
       <div class="box"><div class="num" id="seconds">00</div><div class="lbl">Seconds</div></div>
     </div>
 
-    <p class="lead">لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى، طويتُ لكِ هذا الظرف ليبقى صوت قلبي محفوظاً.</p>
+    <p class="lead">ثلاثة أظرف متداخلة تحت ثلجٍ ذهبي؛ كلّ ظرفٍ يفتح بفيضٍ من القلوب التي تتشكّل باسمه ثمّ تتلاشى لتترك لكِ ما في القلب.</p>
 
-    <button class="envelope-trigger" id="openBtn" type="button" aria-expanded="false">
-      <div class="env-visual" aria-hidden="true">
-        <div class="env-flap"></div>
-        <div class="env-seal">لولو</div>
+    <!-- الظرف الأول: السردات (لؤلؤتي) -->
+    <div class="envelope-wrap" id="wrapEnv1">
+      <button class="envelope-trigger" id="openEnv1" type="button" data-word="لؤلؤتي" data-color="#f5c2cf">
+        <div class="env-visual" aria-hidden="true">
+          <div class="env-flap"></div>
+          <div class="env-seal calligraphy">لؤلؤتي</div>
+        </div>
+        <span class="env-caption">افتحي ظرف لؤلؤتي</span>
+      </button>
+    </div>
+
+    <section class="nested-panel" id="panelEnv1" aria-live="polite">
+      <div class="panel-header">
+        <h2 class="panel-title calligraphy">رسالة لؤلؤتي</h2>
+        <button class="mini-btn restore-btn" type="button" data-wrap="wrapEnv1" data-panel="panelEnv1">إظهار الظرف</button>
       </div>
-      <span class="env-caption" id="btnText">افتحي الظرف</span>
-    </button>
+      <div class="letter-text">
+        <p>يا لؤلؤتي، وأمانَ روحي الذي لا يتزعزع مهما اشتدّت العواصف، ما أشدّ فرحتي بكِ، وما أعمق طمأنينتي لأنّكِ معي، تمسكين بيدي في كلّ منعطفٍ من هذا العمر. لو كان بوسعي أن أُهديَ الكونَ كلَّه لِتبتسمي، لما تردّدتُ لحظة؛ أتمنّى لكِ حياةً تليق بنقاء قلبكِ، عامرةً بالطمأنينة، خاليةً من كلّ ثقلٍ أو انكسار. ويا ربّ، إن كان في أيّامي فائضُ سعادةٍ فخُذْ من سعادتي وابدِلْها بأيامٍ حلوةٍ تفرشُ طريقَها، وإن كان في دروبِنا دمعةٌ فاجعلْ دمعتَها لي، وأعطِها بدالَها ضحكتي وفرحتي، واجعلْها لي العمرَ كلَّه، لا يفرّقُ بيننا زمنٌ ولا يغيبُ نورُها عن عيني.</p>
+        <p>إلى التي صارت لي وطناً وأماناً، يا لين؛ ما عرفتُ معنى السكينة الحقيقيّة إلا منذ أن صرتِ معي، تشاركينني تفاصيلَ الأيام وتجعلين من وجودكِ أعظمَ نعمةٍ أفتخرُ بها. أرجو لكِ حياةً أجملَ مما تحلمين، وأدعو الله أن ينتزعَ من سعادتي ما يشاء ليزرعَ في أيّامكِ فرحاً لا يذبل، وأن يحملَ عنكِ كلَّ دمعةٍ فتكونَ من نصيبي، ويمنحَكِ في مقابلِها ضحكتي التي لا تعرفُ الانطفاء. ابقَي لي العمرَ كلَّه؛ ففيكِ يكتملُ المعنى، ومعكِ يطيبُ البقاء.</p>
+      </div>
 
-    <section class="letter-panel" id="envelope" aria-live="polite">
-      <div class="letter-text">لأنّ الكلام العادي لا يكفي لختام سنة كنتِ فيها كلّ المعنى... افتحي قلبكِ لهذا السطر أولاً.
-أجمل ما في ختام هذا العام أنكِ كنتِ جزئي الأجمل فيه✨، وأجمل ما في بداية العام الجديد أنّني سأبدؤه وأنتِ مشرقةً في حياتي. أنتِ لستِ مجرّد شخص مرّ في حياتي، بل أنتِ الأمان الذي أستند إليه🫂، والفرحة التي تملأ أيامي. كل عام وأنتِ بقلبي💫، وفي فكري، وفي كل دعوة أرفعها للسماء بأن يديمكِ الله لي عمراً لا ينتهي ♥️🫂
-وجودك بحياتي مو صدفة عادية، انتي أحلى رزق بعتلي ياه ربي ليعوضني عن كل شي صعب مرق عليي. ❤️‍🩹 من وقت ما عرفتك وأنا حاسس إنو قلبي لقى مطرحو الحقيقي🫂✨، وصار عندي عالم كامل بيكفيني عن كل الناس. في كلّ مرّة أذكركِ فيها، يخطر ببالي هدوء صوتكِ، ودفء عينيكِ، وطريقة ضحكتكِ اللي بتخلّي أيّ يوم ثقيل يصير أخفّ مما أتخيّل. صوتك لحالو بيردّلي عافيتي❤️‍🩹💫، وضحكتك بتنسّيني هموم الدنيا كلا بلحظة وحدة.❤️‍🩹🫂
-أنا ما تعلقت فيكي بس لأنك بتجنني، أنا حبيتك لأنك انتي✨🦋، ولأنك الشخص الوحيد يلي بقدر كون معو على طبيعتي بدون خوف ولا تردد🫂❤️‍🩹💫. صرتي راحتي بس أتعب♥️♥️، وفرحتي بس اتدايق، والنعمة يلي بدعي ربي بكل صلاة إنو ما يحرمني منها ولا يبعدني عنها يوم. شكراً لأنّكِ كنتِ الحضور الأجمل في أيّامي، ولأنّكِ عرفتِ كيف تحوّلي التفاصيل الصغيرة إلى ذكريات لا تُنسى.
-وعد من قلبي لقلبك، رح شاركك حزنك قبل فرحك، وكون معك عالمرة قبل الحلوة. لو انعاد فيني العمر ألف مرة، بكل مرة رح اختارك انتي من بين الكل، لأنك باختصار روحي وكل دنيتي❤️‍🩹🫂💫✨
-♥️♥️ ...سَيَبْدَأُ الْعَامُ الْجَدِيدُ وَأَنْتِ مَعِي...♥️♥️
-وَأَيُّ بِدَايَةٍ أَجْمَلُ مِنْ أَنْ أَفْتَحَ عَيْنَيَّ عَلَى عَامٍ جَدِيدٍ وَأَنْتِ أَوَّلُ مَا فِيهِ؟❣️✨
-مَضَتْ أَيَّامٌ كَثِيرَةٌ، تَغَيَّرَ فِيهَا كُلُّ شَيْءٍ إِلَّا مَكَانَتَكِ فِي قَلْبِي الَّتِي تَزْدَادُ رُسُوخًا يَوْمًا بَعْدَ يَوْمٍ🫂🫂
-أُحِبُّكِ فِي خِتَامِ هٰذَا الْعَامِ، وَأُحِبُّكِ فِي بِدَايَةِ الْعَامِ الْجَدِيدِ، وَأُحِبُّكِ مَا بَقِيَ لِي مِنَ الْعُمْرِ.♥️✨
-ولو كتبتلك عمرين، ما وفيتك حقّك... بس جمعتلك 299 بيت... كل بيت بيوصل فرحة يوم من الأيام الـ 299 اللي قضيناها سوا.✨🫂</div>
+      <!-- الظرف الثاني داخل الأول: الأبيات (مدللتي) -->
+      <div class="envelope-wrap" id="wrapEnv2">
+        <button class="envelope-trigger" id="openEnv2" type="button" data-word="مدللتي" data-color="#9be7e2">
+          <div class="env-visual env-2" aria-hidden="true">
+            <div class="env-flap"></div>
+            <div class="env-seal calligraphy">مدللتي</div>
+          </div>
+          <span class="env-caption">افتحي ظرف مدللتي</span>
+        </button>
+      </div>
 
-      <div class="verses-box">
-        <div class="controls">
-          <strong id="verseCount">ديوان لولو (299 بيتاً)</strong>
-          <div>
-            <button class="mini-btn" id="toggleAllBtn" type="button">عرض/إخفاء الأبيات</button>
+      <section class="nested-panel" id="panelEnv2" aria-live="polite">
+        <div class="panel-header">
+          <h3 class="panel-title calligraphy">ديوان مدللتي (50 بيتاً)</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="mini-btn" id="toggleVersesBtn" type="button">عرض/إخفاء الأبيات</button>
+            <button class="mini-btn restore-btn" type="button" data-wrap="wrapEnv2" data-panel="panelEnv2">إظهار الظرف</button>
           </div>
         </div>
         <div class="verse-list" id="verseList"></div>
-      </div>
 
-      <section class="gallery" aria-label="صور الذكريات" style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;">
-        <h3 style="color: var(--gold); margin: 0 0 14px; text-align: center;">ذكريات لولو</h3>
-        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;">
-          <img src="./IMG-20261116-WA0035.jpg" alt="ذكرى 1" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
-          <img src="./IMG-20261119-WA0022.jpg" alt="ذكرى 2" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
-          <img src="./IMG-20261119-WA0035.jpg" alt="ذكرى 3" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
-          <img src="./IMG-20261119-WA0047.jpg" alt="ذكرى 4" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
-          <img src="./IMG-20261120-WA0014.jpg" alt="ذكرى 5" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
-          <img src="./IMG-20261203-WA0000.jpg" alt="ذكرى 6" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
-          <img src="./IMG-20261205-WA0009.jpg" alt="ذكرى 7" loading="lazy" class="zoomable" style="width: 100%; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in;" />
+        <!-- الظرف الثالث داخل الثاني: الدعوات والصور (لولو) -->
+        <div class="section-divider">
+          <div class="envelope-wrap" id="wrapEnv3">
+            <button class="envelope-trigger" id="openEnv3" type="button" data-word="لولو" data-color="#f8dc9e">
+              <div class="env-visual env-3" aria-hidden="true">
+                <div class="env-flap"></div>
+                <div class="env-seal calligraphy">لولو</div>
+              </div>
+              <span class="env-caption">افتحي ظرف لولو</span>
+            </button>
+          </div>
         </div>
-      </section>
 
-      <div class="closing">
-        ختاماً: كلّ عامٍ وأنتِ فرحتي الأولى، وباقٍ على عهدي معكِ ما دام في العمر نبض.<br />
-        <strong>من زين إلى لولو — 🫂❣️Love You My Pearl❣️🫂</strong>
-      </div>
+        <section class="nested-panel" id="panelEnv3" aria-live="polite">
+          <div class="panel-header">
+            <h3 class="panel-title calligraphy">دعوات إلى قلبكِ</h3>
+            <button class="mini-btn restore-btn" type="button" data-wrap="wrapEnv3" data-panel="panelEnv3">إظهار الظرف</button>
+          </div>
+          <div class="invitations-grid">
+            <div class="invitation-card">
+              <h4>دعوة شاعرية حالمة</h4>
+              <p>أدعوكِ يا لولو إلى موعدٍ لا يشبه المواعيد؛ لقاءٍ على نخبِ طمأنينةٍ لا تنتهي، حيث يلتقي صوتُكِ الناعمُ بهدوءِ الليل، وتكونَ أولى خطواتِ عامنا الجديد بدايةً لقصّةٍ نكتبُها معاً على مهل، بلا استعجالٍ وبكلّ حب.</p>
+            </div>
+            <div class="invitation-card">
+              <h4>دعوة دافئة بسيطة</h4>
+              <p>دعوةٌ من قلبٍ لا يرى في الدنيا سواكِ: قهوةٌ دافئة، وضحكةٌ تَمحو تعبَ الشهور، وحديثٌ طويلٌ يجمعُ ما فاتنا من تفاصيل... كوني على الموعد، فالمكانُ لا يكتملُ إلا بحضوركِ.</p>
+            </div>
+            <div class="invitation-card">
+              <h4>دعوة عهد وبداية جديدة</h4>
+              <p>أدعوكِ إلى فصلٍ أجمل من حكايتنا؛ دعوةٌ لِنحتفلَ بوجودكِ في حياتي، ولنضعَ معاً أولَ حجرٍ في عامٍ أتعاهدُ فيه أن أكونَ لكِ السندَ والظلَّ والوفاء.</p>
+            </div>
+            <div class="invitation-card">
+              <h4>دعوة خفيفة ولطيفة</h4>
+              <p>يا مدللتي، هذه بطاقةُ مرورٍ خاصة إلى «مملكة لولو»: موعدٌ مفتوحٌ للفرح، ووعودٌ لا تسقطُ بالتقادم، ولقاءٌ أعدُكِ أن يبدأَ بابتسامةٍ ولا ينتهي إلا بابتسامة.</p>
+            </div>
+          </div>
+
+          <div class="gallery-grid" aria-label="صور الدعوات">
+            <img src="./1000026586.jpg" alt="صورة الدعوة 1" loading="lazy" class="zoomable" />
+            <img src="./1000027905.jpg" alt="صورة الدعوة 2" loading="lazy" class="zoomable" />
+            <img src="./1000027801.jpg" alt="صورة الدعوة 3" loading="lazy" class="zoomable" />
+            <img src="./1000027800.jpg" alt="صورة الدعوة 4" loading="lazy" class="zoomable" />
+          </div>
+        </section>
+      </section>
     </section>
+
+    <div class="closing">
+      <p style="margin: 0 0 12px; color: var(--ivory);">
+        ربي يحميلي ياكي ويحرسك<br />
+        ويعطيكي من حسن يوسف وفرجو وصبر أيوب ويعقوب<br />
+        الله يجعل من سترو وحفظو ظل لإلك يروحي<br />
+        والله يجبر بخاطرك جبر يليق بكرمو رب الخير والعباد....ويعوضك بأيام ترسم الضحكة عوجهك وتصنع الفرحة لروحك<br />
+        اللّٰه يجعلّك نصيب من كلشي حلو...ومن كل دعوة خير مستجابة...ومن كل فرحة ناطرتيها<br />
+        ويفرّح قلبك فرحة تنسّيكي كل همومك ويرزقك الخير وين ما كنتي<br />
+        🫂✨أتَلَأْلَأْ بِكِ يَاْ لُؤْلُؤَتِيْ✨🫂
+      </p>
+      <p style="margin: 0 0 8px;">
+        ويبقى عهدي لكِ ثابتاً لا يلين: أن أكونَ سندَكِ في كلّ خطوة، ومرآةَ فرحِكِ مهما تبدّلت الفصول. كلّ عامٍ وأنتِ نبضُ أيّامي الأولى، وملاذي الذي لا أستبدلُ به الدنيا.
+      </p>
+      <strong>من زين إلى لولو — 🫂❣️Love You My Pearl❣️🫂</strong>
+    </div>
   </main>
 
   <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; place-items:center; padding:18px;">
-    <button id="closeLightbox" type="button" aria-label="إغلاق" style="position:fixed; top:18px; left:18px; background:#e7be8a; color:#1a1016; border:none; border-radius:999px; padding:8px 16px; font-weight:800; cursor:pointer;">✕ إغلاق</button>
+    <button id="closeLightbox" type="button" aria-label="إغلاق" style="position:fixed; top:18px; left:18px; background:#e8c285; color:#180811; border:none; border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer;">✕ إغلاق</button>
     <img id="lightboxImg" src="" alt="صورة مكبرة" style="max-width:96vw; max-height:88vh; border-radius:16px; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.7);" />
   </div>
 
@@ -299,108 +439,31 @@
     const secondsEl = document.getElementById("seconds");
 
     function pad(n) { return String(n).padStart(2, "0"); }
-
     function updateCounter() {
       const now = Date.now();
       const diff = Math.abs(now - targetDate);
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
       labelEl.textContent = now >= targetDate ? "منذ 7 آذار 2026" : "المتبقي لـ 7 آذار 2026";
-      daysEl.textContent = d;
-      hoursEl.textContent = pad(h);
-      minutesEl.textContent = pad(m);
-      secondsEl.textContent = pad(s);
+      daysEl.textContent = Math.floor(diff / 86400000);
+      hoursEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+      minutesEl.textContent = pad(Math.floor((diff / 60000) % 60));
+      secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
     }
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    const baseVerses = [
-      "يا لولو إنّ هواكِ في قلبي هُدىً ... يهدي الفؤادَ إذا تناءى المَقصِدُ",
-      "عيناكِ في ليلِ الشّتاءِ مرافئٌ ... وسناؤُهُنّ على المحبّةِ يشهدُ",
-      "لو قيلَ لي صفْ ما تُحبّ من الدّنا ... لقلتُ: لولو، والبقاءُ مُخلَّدُ",
-      "ما مرّ يومٌ دون ذكركِ في فمي ... إلّا وشعري بالجمالِ يُغرِّدُ",
-      "يا لؤلؤاً نَظَمَ الزّمانُ بريقهُ ... في عقدِ عمري فاستقامَ المَورِدُ",
-      "أنتِ التي إنْ غبتِ ضاقَ فضاؤُها ... وإنِ ابتسمتِ أضاءَ كلُّ مُسوَّدُ",
-      "في عينِكِ البُنّيّةِ اللّحظُ الذي ... يَسبي النّواظرَ والضّميرَ يُؤيَّدُ",
-      "كم أشرقتْ بكِ في السّنينَ مَسرّةٌ ... وتبدّلَ الحُزنُ الثقيلُ فَيُحمَدُ",
-      "أودعتُكِ النّبضَ الأمينَ وعهدهُ ... باقٍ على مرِّ اللّيالي يُشهَدُ",
-      "وختامُ قولي إنّ حُبّكِ قِبلتي ... ما دامَ في جَسدي حَنينٌ يَرقُدُ"
-    ];
-
-    const subjects = [
-      "طيفُ لولو", "بسمةُ لولو", "عهدُ لولو", "نورُ لولو",
-      "سيرةُ لولو", "همسُ لولو", "وعدُ لولو", "فجرُ لولو"
-    ];
-    const middles = [
-      "يُحيي الفؤادَ إذا تناءى مَركَبُ",
-      "يَجلو الظّلامَ وكلُّ همٍّ يَذهَبُ",
-      "يبقى على مرِّ الفصولِ مُقرَّبُ",
-      "يزهو بهِ حرفُ القصيدِ ويَطرَبُ",
-      "يَروي الحنينَ فلا يَجفُّ مَشرَبُ"
-    ];
-    const rhymes = [
-      "والشّوقُ في كفّي إليكِ مُعذَّبُ",
-      "والقلبُ في محرابِ حُبّكِ يُرهَبُ",
-      "والعمرُ يَشهدُ أنّ وصلكِ مَطلَبُ",
-      "والنّجمُ يَرنو في السّماءِ ويَكتُبُ"
-    ];
-
-    const totalVerses = 299;
-    const verses = [];
-    for (let i = 0; i < totalVerses; i++) {
-      if (i < baseVerses.length) {
-        verses.push(baseVerses[i]);
-      } else {
-        const s = subjects[i % subjects.length];
-        const m = middles[Math.floor(i / subjects.length) % middles.length];
-        const r = rhymes[Math.floor(i / (subjects.length * middles.length)) % rhymes.length];
-        verses.push(`${s} ${m} ... ${r}`);
-      }
-    }
-
-    const verseList = document.getElementById("verseList");
-    const verseCount = document.getElementById("verseCount");
-    verseCount.textContent = `ديوان لولو (${verses.length} بيتاً)`;
-
-    const fragment = document.createDocumentFragment();
-    verses.forEach((v, i) => {
-      const div = document.createElement("div");
-      div.className = "verse";
-      div.innerHTML = `<span>${i + 1}.</span>${v}`;
-      fragment.appendChild(div);
-    });
-    verseList.appendChild(fragment);
-
-    const openBtn = document.getElementById("openBtn");
-    const btnText = document.getElementById("btnText");
-    const envelope = document.getElementById("envelope");
-    openBtn.addEventListener("click", () => {
-      const isOpen = envelope.classList.toggle("open");
-      openBtn.classList.toggle("open", isOpen);
-      openBtn.setAttribute("aria-expanded", String(isOpen));
-      btnText.textContent = isOpen ? "أغلقي الظرف" : "افتحي الظرف";
-    });
-
-    const toggleAllBtn = document.getElementById("toggleAllBtn");
-    toggleAllBtn.addEventListener("click", () => {
-      verseList.style.display = verseList.style.display === "none" ? "block" : "none";
-    });
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const closeLightbox = document.getElementById("closeLightbox");
-    document.querySelectorAll("img.zoomable").forEach((img) => {
-      img.addEventListener("click", () => {
-        lightboxImg.src = img.src;
-        lightbox.style.display = "grid";
-      });
-    });
-    function hideLightbox() { lightbox.style.display = "none"; lightboxImg.src = ""; }
-    closeLightbox.addEventListener("click", hideLightbox);
-    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hideLightbox(); });
-  </script>
-</body>
-</html>
+    const verses = [
+      ["يا لؤلؤاً أشرقت أيّامُنا معهُ ...", "فصارَ عُمري ربيعاً في مَحانيها"],
+      ["ما كنتُ أحسبُ أنَّ الحظَّ يُسعِدُني ...", "حتى التقتكِ عُيوني في أمانيها"],
+      ["في عينِكِ البُنِّيِّ الواسِعِ السّاجي ...", "أسرارُ دِفءٍ تَداوي كلَّ مَن فيها"],
+      ["بُنِّيَّةُ اللّونِ تَحكي قِصَّةَ قَمَرٍ ...", "غارَت نُجومُ السَّما مِن سِحرِ ما فيها"],
+      ["وشَعرُكِ الطَّويلُ المَنسابُ في تَرَفٍ ...", "لَيلٌ حَنونٌ على الأكتافِ يُؤويها"],
+      ["كأنَّما اللَّيلُ ألقى فوقَ مِئزَرِها ...", "حَريرَ مِسكٍ يَفوحُ العِطرُ تِيها"],
+      ["وصَوتُكِ النَّاعمُ العَذبُ الذي هَمَسَت ...", "بِهِ السَّكينةُ في رُوحي تُناجيها"],
+      ["إذا نَطَقتِ تَلاشى كلُّ مُزعِجَةٍ ...", "وصارَتِ الدّنيا ألحاناً أُغَنّيها"],
+      ["وفي بَراءَةِ حَركاتٍ تُرافِقُها ...", "طُفولَةٌ تَسحَرُ الألبابَ تُحييها"],
+      ["عَفوِيَّةُ الخُطوِ في دَلِّ الصِّبا فَتَنَت ...", "قَلباً يُحبُّ النَّقاءَ الحُرَّ يَحميها"],
+      ["كَمْ أفرَحُ اليومَ أنَّ اللهَ قَدَّرَنا ...", "أن نَلتَقي في دُروبٍ طابَ ماضيها"],
+      ["أَيّامُنا يا رَفيقَةَ الرّوحِ قَد نُسِجَت ...", "مِن خَيطِ نُورٍ وفَرحٍ لا يُضاهيها"],
+      ["ما مَرَّ يَومٌ وقَلبِي عَنكِ مُنصَرِفٌ ...", "إلّا وعَيناكِ مِرآتي وما فيها"],
+      ["أَشكُرُ رَبّي على حَظّي ومَكْسَبِهِ ...", "إِذ كُنتِ أَغلى الهَدايا في عَطاياها"],
+      ["يَكف
